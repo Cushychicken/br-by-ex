@@ -47,17 +47,17 @@ Here's an index of what this repository contains. Click down a level to see proj
 - `03-i2c-support`: add support for I2C, and also a device driver for a time-of-flight sensor
 - `04-kernel-fragment`: storing kernel customizations for our I2C sensor
 - `05-dtso-post-build`: telling the kernel how to interact with our sensor; plus, some shell scripts to properly load the overlay
+- `06-custom-app`: a custom C application, compiled and installed to the target on `make`
+- `07-python`: install Python on target, along with a basic script and a Flask dependency
+- `08-extlinux`: chainload U-Boot from the RPi firmware and boot Linux via `extlinux.conf` - switches to an aarch64 toolchain, downloaded automatically (no `make sdk` step)
+- `09-swupdate`: single-copy OTA updates via `swupdate` + hawkBit (Suricatta), deployed against a local docker-compose hawkBit instance
+- `10-ab-updates`: dual-copy A/B rootfs with U-Boot bootcount-based automatic rollback, on top of `09-swupdate`
 
 # Future Work
 
 Here's a roadmap of what we plan to cover in future projects. These will move up to the Project Index as they are completed.  
 
-- `custom-app`: basic C application that's compiled and installed to target system on `make`
-- `python`: install Python on target, along with a basic script, plus a package or two
 - `spi-support`: get SPI up and running 
-- `extlinux`: using a modern `extlinux.conf` to bundle the Kernel and DTB within the rootfs
-- `swupdate`: implement software updates using `swupdate`
-- `ab-updates`: make software updates safer with dual copy rootfs'es 
 - `rfs-encrypt`: encrypt your `swupdate` builds for code security
 - `signed-updates`: add signing to `swupdate` builds to ensure updates are only made from approved sources
 - `multiple-boards`: deploy the same application to multiple hardware targets
