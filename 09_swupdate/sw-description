@@ -1,0 +1,5 @@
+software = {
+    version = "1.0.0";
+    hardware-compatibility = [ "revA" ];
+    images: ( { filename = "rootfs.ext4"; device = "/dev/mmcblk0p2"; } );
+}

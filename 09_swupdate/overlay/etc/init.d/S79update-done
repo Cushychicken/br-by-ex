@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# Runs on every boot, just before SWUpdate (S80swupdate) starts.
+#
+# After installing an update, SWUpdate saves ustate=1 ("installed") in the
+# U-Boot settings file and reboots. When SWUpdate starts again it reads
+# ustate and tells hawkBit the result. But it treats 1 as "still waiting
+# to be tested", so hawkBit would never hear "finished".
+#
+# This lesson has no health check, so reaching this point at all counts
+# as success: switch 1 to 2 ("tested OK") and SWUpdate reports success.
+# 10_ab_updates replaces this with a real health check and rollback.
+
+[ "$1" = start ] || exit 0
+
+if [ "$(fw_printenv -n ustate 2>/dev/null)" = 1 ]; then
+	fw_setenv ustate 2
+	logger -t update-done "new update booted, reporting success"
+fi

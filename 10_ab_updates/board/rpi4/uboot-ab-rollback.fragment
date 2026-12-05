@@ -1,0 +1,14 @@
+# bootcount_error() (include/bootcount.h) trips when bootcount > bootlimit,
+# and common/autoboot.c automatically runs altbootcmd instead of bootcmd
+# when it does - that dispatch is built into U-Boot, not scripted here.
+#
+# CONFIG_BOOTCOUNT_ENV's driver (drivers/bootcount/bootcount_env.c) only
+# stores/loads bootcount when upgrade_available=1, so on every normal boot
+# with no pending update, bootcount stays 0 and nothing gets written to the
+# saved environment at all - the counter only activates once SWUpdate sets
+# upgrade_available=1 at install time.
+CONFIG_BOOTCOUNT_LIMIT=y
+CONFIG_BOOTCOUNT_ENV=y
+CONFIG_BOOTCOUNT_BOOTLIMIT=3
+CONFIG_BOOTCOUNT_ALTBOOTCMD="if test \"${ustate}\" = \"1\"; then setenv ustate 3; fi; if test \"${active_slot}\" = \"b\"; then setenv active_slot a; else setenv active_slot b; fi; setenv bootcount 0; setenv upgrade_available 0; saveenv; run bootcmd"
+CONFIG_BOOTCOMMAND="if test -z \"${active_slot}\"; then setenv active_slot a; fi; if test \"${active_slot}\" = \"b\"; then setenv root_part /dev/mmcblk0p3; else setenv root_part /dev/mmcblk0p2; fi; bootflow scan"
